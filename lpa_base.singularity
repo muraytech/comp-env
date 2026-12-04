@@ -8,7 +8,9 @@ From: almalinux:9
 
 # Install development tools and dependencies & enable EPEL and update base packages
     set -e
-    dnf install -y epel-release
+    dnf install -y epel-release dnf-plugins-core
+    # CRB provides deps for EPEL packages (e.g. Qt6)
+    dnf config-manager --set-enabled crb
     dnf update -y
 
 # Development tools and compilers
@@ -33,10 +35,9 @@ From: almalinux:9
     dnf install -y \
         expat-devel \
         xerces-c-devel \
-        qt5-qtbase-devel \
-        qt5-qttools-devel \
-        qt5-qtx11extras-devel \
-        qt5-qtbase-gui \
+        qt6-qtbase-devel \
+        qt6-qttools-devel \
+        qt6-qtbase-gui \
         mesa-libGL-devel \
         mesa-libGLU-devel \
         libX11-devel \
