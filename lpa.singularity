@@ -4,7 +4,7 @@ From: ghcr.io/muraytech/comp-env/lpa_base:latest
 %post
     # Ensure the build script fails on any error for reliable container builds
     set -e
-    export CMAKE_PREFIX_PATH=/usr/lib64/qt5:/usr/lib64/cmake
+    export CMAKE_PREFIX_PATH=/usr/lib64/cmake
 
     # Create installation directories
     mkdir -p /opt/geant4/build
@@ -23,8 +23,8 @@ From: ghcr.io/muraytech/comp-env/lpa_base:latest
 
     # Download and install Geant4
     cd /opt/geant4
-    ###wget https://gitlab.cern.ch/geant4/geant4/-/archive/v11.3.2/geant4-v11.3.2.tar.gz
-    ###tar xzf geant4-v11.3.2.tar.gz
+    ###wget https://gitlab.cern.ch/geant4/geant4/-/archive/v11.4.3/geant4-v11.4.3.tar.gz
+    ###tar xzf geant4-v11.4.3.tar.gz
     # Clone over HTTPS: the build has no SSH agent/key, so git@github.com fails.
     # If GEANT4_MRT_TOKEN is set (pass it as APPTAINERENV_GEANT4_MRT_TOKEN at
     # build time), the clone is authenticated and works for a private repo too.
@@ -37,17 +37,17 @@ From: ghcr.io/muraytech/comp-env/lpa_base:latest
     else
         GEANT4_MRT_URL="https://github.com/muraytech/geant4-mrt.git"
     fi
-    git clone "$GEANT4_MRT_URL" geant4-v11.3.2 --branch v11.3.2MRT --single-branch
+    git clone "$GEANT4_MRT_URL" geant4-v11.4.3 --branch v11.4.3MRT --single-branch
     set -x
     # Never leave the token behind in the image's git config
-    git -C geant4-v11.3.2 remote set-url origin https://github.com/muraytech/geant4-mrt.git
+    git -C geant4-v11.4.3 remote set-url origin https://github.com/muraytech/geant4-mrt.git
     unset GEANT4_MRT_TOKEN GEANT4_MRT_URL
     cd build
 
    # Configure and build Geant4
-    cmake ../geant4-v11.3.2 \
+    cmake ../geant4-v11.4.3 \
         -DCMAKE_INSTALL_PREFIX=/opt/geant4/install \
-        -DCMAKE_PREFIX_PATH="/usr/lib64/cmake:/usr/lib64/qt5" \
+        -DCMAKE_PREFIX_PATH="/usr/lib64/cmake" \
         -DGEANT4_INSTALL_DATA=ON \
         -DGEANT4_USE_GDML=ON \
         -DGEANT4_USE_G4ROOT=ON \
@@ -65,7 +65,7 @@ From: ghcr.io/muraytech/comp-env/lpa_base:latest
 
     # Cleanup
     cd /opt/geant4
-    rm -rf build geant4-v11.3.2.tar.gz
+    rm -rf build geant4-v11.4.3.tar.gz
     rm -f /root/*.pkg.tar*
     rm -f /root/*.tar.gz
 
@@ -92,16 +92,17 @@ From: ghcr.io/muraytech/comp-env/lpa_base:latest
     export G4INSTALL="/opt/geant4/install"
     export G4EXAMPLES="/opt/geant4/install/share/Geant4/examples"
     export G4NEUTRONHPDATA="/opt/geant4/install/share/Geant4/data/G4NDL4.7.1"
-    export G4LEDATA="/opt/geant4/install/share/Geant4/data/G4EMLOW8.6.1"
-    export G4LEVELGAMMADATA="/opt/geant4/install/share/Geant4/data/PhotonEvaporation6.1"
+    export G4LEDATA="/opt/geant4/install/share/Geant4/data/G4EMLOW8.8"
+    export G4LEVELGAMMADATA="/opt/geant4/install/share/Geant4/data/PhotonEvaporation6.1.2"
     export G4RADIOACTIVEDATA="/opt/geant4/install/share/Geant4/data/RadioactiveDecay6.1.2"
-    export G4PARTICLEXSDATA="/opt/geant4/install/share/Geant4/data/G4PARTICLEXS4.1"
+    export G4PARTICLEXSDATA="/opt/geant4/install/share/Geant4/data/G4PARTICLEXS4.2"
     export G4PIIDATA="/opt/geant4/install/share/Geant4/data/G4PII1.3"
     export G4REALSURFACEDATA="/opt/geant4/install/share/Geant4/data/RealSurface2.2"
     export G4SAIDXSDATA="/opt/geant4/install/share/Geant4/data/G4SAIDDATA2.0"
     export G4ABLADATA="/opt/geant4/install/share/Geant4/data/G4ABLA3.3"
-    export G4INCLDATA="/opt/geant4/install/share/Geant4/data/G4INCL1.2"
+    export G4INCLDATA="/opt/geant4/install/share/Geant4/data/G4INCL1.3"
     export G4ENSDFSTATEDATA="/opt/geant4/install/share/Geant4/data/G4ENSDFSTATE3.0"
+    export G4CHANNELINGDATA="/opt/geant4/install/share/Geant4/data/G4CHANNELING2.0"
 
 
 
@@ -109,5 +110,5 @@ From: ghcr.io/muraytech/comp-env/lpa_base:latest
     exec "$@"
 
 %help
-    Geant4-11.3.2-1
+    Geant4-11.4.3-MRT
     Built with system xerces-c for GDML support
