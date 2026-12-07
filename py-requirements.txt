@@ -20,6 +20,7 @@ tqdm
 # Workflow
 hydra-core
 nibabel
+pytest
 
 # JIT and compute
 numba
