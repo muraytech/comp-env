@@ -19,3 +19,6 @@ tqdm
 
 # Workflow
 hydra-core
+
+# JIT
+numba
