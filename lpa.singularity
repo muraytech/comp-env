@@ -31,6 +31,7 @@ From: ghcr.io/muraytech/comp-env/lpa_base:latest
     # apptainer runs %post under `set -x`, so disable tracing around anything
     # that expands the token -- otherwise the credentialed URL is echoed into
     # the build log.
+    # 11.4.3MRT needed patch to include upstream 11.5.0 error checking.
     set +x
     if [ -n "${GEANT4_MRT_TOKEN:-}" ]; then
         GEANT4_MRT_URL="https://x-access-token:${GEANT4_MRT_TOKEN}@github.com/muraytech/geant4-mrt.git"
