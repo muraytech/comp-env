@@ -1,5 +1,5 @@
 # LPA computational environment (lpa-comp-env)
-![Geant4](https://raw.githubusercontent.com/Laurits7/CustomLogos4Shields/29441b7815daf3f8ecda00fe66de42479ae3f579/logos/GEANT4_%20V11.3.svg) ![ROOT](https://raw.githubusercontent.com/Laurits7/CustomLogos4Shields/29441b7815daf3f8ecda00fe66de42479ae3f579/logos/ROOT_%20V6.36.svg) ![Python](https://img.shields.io/badge/python-v3.12.0-669900?style=for-the-badge&logo=python&logoColor=ffdd54)
+![Geant4](https://raw.githubusercontent.com/Laurits7/CustomLogos4Shields/b9b745b12c61e3d16cfdc79d17d5026ae010f31e/logos/GEANT4_V11.4.3.svg) ![ROOT](https://raw.githubusercontent.com/Laurits7/CustomLogos4Shields/29441b7815daf3f8ecda00fe66de42479ae3f579/logos/ROOT_%20V6.36.svg) ![Python](https://img.shields.io/badge/python-v3.12.0-669900?style=for-the-badge&logo=python&logoColor=ffdd54)
  
 This is the repository for setting up computational environment for the LPA project. For this we use [Singularity/Apptainer](https://apptainer.org/). The image is created from the definitions and requirements listed in this repository. Currently there is support for creating the Geant4 simulations and running the analysis in Python.
 
